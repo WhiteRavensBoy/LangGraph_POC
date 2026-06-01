@@ -1,0 +1,109 @@
+Ravi: Good morning everyone. Thanks for joining. As discussed, we have received approval for the new Customer Analytics project. The goal is to build an end-to-end ETL pipeline using Python and SQL, along with a proper CI/CD deployment process. We have around two months to complete the project, so I'd like us to discuss the technical approach, responsibilities, and timeline.
+
+Priya: Good morning. I reviewed the business requirements yesterday. From what I understand, we'll be receiving data from the CRM system, sales database, and customer support platform. Before we start development, I think we should spend some time understanding the source systems and data quality.
+
+Arjun: I agree. We need a clear source-to-target mapping document before writing any ETL code. Otherwise, we might end up reworking transformations later. Do we know whether the business expects daily batch loads or real-time ingestion?
+
+Ravi: The current requirement is a daily refresh. The analytics team wants the warehouse updated before business hours every morning.
+
+Priya: Then a batch-based ETL pipeline should work well. We can use Python for extraction and transformation logic and SQL for loading and validation.
+
+Arjun: That makes sense. For implementation, I would suggest Python with Pandas and SQLAlchemy. The expected data volume doesn't seem large enough to justify Spark at this stage.
+
+Meena: From a DevOps perspective, I would like us to containerize the application from the beginning. If we use Docker, it will simplify deployments across development, QA, and production environments.
+
+Karthik: That would help testing as well. We often spend time troubleshooting environment-related issues. Having consistent containers will make validation easier.
+
+Ravi: Great. So we're aligned on Python, SQL, Docker, GitHub, and CI/CD. Let's move on to the architecture.
+
+Priya: My initial thought is to extract data from source systems into a staging layer first. From there, we can apply cleansing and transformation rules before loading curated datasets into the analytics warehouse.
+
+Arjun: I like that approach. We should also maintain audit tables to track execution status, row counts, start time, end time, and failures. Those details become very important during support.
+
+Karthik: Absolutely. We should also include reconciliation checks. The source record count and target record count should be compared after every load.
+
+Priya: Good point. I'll include reconciliation requirements in the design document.
+
+Ravi: Sounds good. What about orchestration and scheduling?
+
+Arjun: For the first version, we could use cron-based scheduling if the infrastructure team prefers simplicity. But if we expect future expansion, Airflow would be a better long-term solution.
+
+Meena: I was thinking the same. Airflow would give us better visibility into job execution and dependency management. It might take a little extra setup initially, but it will pay off later.
+
+Ravi: Is the additional setup effort manageable within the timeline?
+
+Meena: Yes, I don't see it as a major issue. We can have a basic Airflow setup ready within a few days.
+
+Arjun: Then let's go with Airflow. It will also make retries and monitoring easier.
+
+Priya: Agreed.
+
+Ravi: Perfect. Now let's discuss the CI/CD process.
+
+Meena: My recommendation is GitHub Actions. Whenever developers create a pull request, the pipeline should automatically run code quality checks and unit tests.
+
+Arjun: What kind of validations are you planning?
+
+Meena: Python linting, unit tests, dependency checks, and Docker image builds. If all validations pass, deployment to the QA environment can happen automatically.
+
+Karthik: Can we trigger smoke tests after deployment?
+
+Meena: Yes. Once deployment completes, we can run a small validation suite to verify that APIs, database connections, and ETL jobs are functioning correctly.
+
+Ravi: That sounds like a solid approach.
+
+Priya: One thing I'd like to discuss is data quality. We should not wait until testing to identify data issues.
+
+Karthik: I completely agree. In most projects, unexpected null values and inconsistent formats become major blockers later.
+
+Arjun: I can build profiling scripts during the first week. They'll generate reports showing null percentages, duplicate records, and invalid values across source tables.
+
+Priya: That would be very useful. It will also help us finalize transformation rules earlier.
+
+Ravi: Excellent. Let's talk about the timeline now. We have eight weeks available.
+
+Arjun: My suggestion is to dedicate the first week to requirement analysis and source system assessment. During the second week, we can complete architecture design and environment setup.
+
+Priya: That sounds reasonable.
+
+Arjun: During weeks three and four, we can focus on extraction and transformation development. By the end of week four, we should have a working pipeline processing sample datasets.
+
+Meena: While the ETL development is happening, I'll start building Docker images and setting up the CI/CD workflows.
+
+Arjun: Perfect. Then week five can focus on warehouse loading, auditing, and logging.
+
+Karthik: I'd like integration testing to start as soon as the first complete flow is available rather than waiting until the end.
+
+Ravi: Agreed. Early testing usually saves time.
+
+Arjun: Then we can use week six for CI/CD completion and integration testing, week seven for performance tuning and bug fixes, and week eight for UAT and production deployment.
+
+Priya: We should also schedule design reviews and technical checkpoints throughout the project.
+
+Ravi: Yes, let's have weekly sprint reviews every Monday morning.
+
+Meena: Works for me.
+
+Karthik: Same here.
+
+Ravi: Before we close, let's confirm ownership. Priya will handle architecture and data modeling. Arjun will lead ETL development. Meena will manage infrastructure, Docker, and CI/CD. Karthik will own testing and validation. I'll coordinate with stakeholders and track delivery.
+
+Priya: Sounds good.
+
+Arjun: No issues from my side.
+
+Meena: All good.
+
+Karthik: Same here.
+
+Ravi: Great. Thanks everyone. We have a clear direction now. Let's start with source system analysis and data profiling this week. We'll review progress in the next sprint meeting.
+
+Priya: Looking forward to it.
+
+Arjun: Thanks everyone.
+
+Meena: Thank you.
+
+Karthik: Thanks, everyone.
+
+Ravi: Meeting adjourned. Have a good day.

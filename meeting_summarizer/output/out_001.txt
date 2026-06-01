@@ -1,0 +1,123 @@
+SUMMARY
+Here's a summary of the meeting notes:
+
+**Project Overview**
+
+* The team has received approval for the Customer Analytics project with a goal to build an end-to-end ETL pipeline using Python and SQL.
+* The project will focus on building a data warehouse from various source systems, including CRM, sales database, and customer support platform.
+
+**Technical Approach**
+
+* The team agreed on using:
+        + Python for extraction and transformation
+        + SQL for loading and validation
+        + Docker for containerization
+        + GitHub and CI/CD pipelines for version control and deployment
+
+**Architecture and Design**
+
+* The team discussed the importance of source-to-target mapping, data quality, and reconciliation checks.
+* They decided to extract data into a staging layer first, followed by cleansing and transformation before loading curated datasets into the analytics warehouse.
+
+**Scheduling and Timeline**
+
+* The project has 8 weeks to complete.
+* The team broke down the tasks into:
+        + Week 1: Requirement analysis and source system assessment
+        + Week 2: Architecture design and environment setup
+        + Weeks 3-4: ETL development
+        + Week 5: Warehouse loading, auditing, and logging
+        + Weeks 6-7: CI/CD completion, integration testing, performance tuning, and bug fixes
+        + Week 8: UAT and production deployment
+
+**Responsibilities**
+
+* Priya will handle architecture and data modeling.
+* Arjun will lead ETL development.
+* Meena will manage infrastructure, Docker, and CI/CD.
+* Karthik will own testing and validation.
+* Ravi will coordinate with stakeholders and track delivery.
+
+ACTION ITEMS
+Here are the action items extracted from the conversation:
+
+1. **Priya** 	- Review source systems and data quality before starting development.
+				- Include reconciliation requirements in the design document.
+				- Lead architecture and data modeling.
+				- Create a clear source-to-target mapping document.
+				
+2. **Arjun** 	- Suggest Airflow for orchestration and scheduling (instead of cron-based scheduling).
+				- Lead ETL development.
+				- Build profiling scripts to identify data issues within the first week.
+				
+3. **Ravi** 	- Confirm with stakeholders that the current requirement is a daily refresh.
+				- Coordinate with stakeholders and track delivery.
+				
+4. **Meena** 	- Containerize the application using Docker from the beginning.
+				- Set up a basic Airflow setup within a few days.
+				- Manage infrastructure, Docker, and CI/CD.
+				- Set up Docker images and CI/CD workflows while ETL development is happening.
+				
+5. **Karthik** 	- Validate environment consistency and troubleshoot issues related to environments.
+				- Own testing and validation.
+
+
+Additionally, here are some tasks assigned for the 8-week timeline:
+
+Week 1: Requirement analysis and source system assessment
+* Priya: Review source systems and data quality
+* Arjun: Create a clear source-to-target mapping document
+
+Week 2: Architecture design and environment setup
+* Priya: Finalize architecture design
+* Meena: Set up environment for development, QA, and production
+
+Week 3-4: Extraction and transformation development
+* Arjun: Lead ETL development
+* Meena: Manage infrastructure, Docker, and CI/CD
+
+Week 5: Warehouse loading, auditing, and logging
+* Priya: Finalize warehouse loading and auditing requirements
+
+Week 6: CI/CD completion and integration testing
+* Meena: Complete CI/CD setup and integration testing
+
+Week 7-8: Performance tuning, bug fixes, UAT, and production deployment
+* Karthik: Conduct integration testing
+* Arjun: Perform performance tuning and bug fixing
+* Priya: Finalize warehouse loading and auditing requirements
+* Ravi: Coordinate with stakeholders for UAT and production deployment
+
+DECISIONS
+Here are the decisions made during the meeting:
+
+1. **Technology Stack**:
+        * Python for extraction and transformation logic
+        * SQL for loading and validation
+        * Docker for containerization
+2. **Development Methodology**:
+        * Use GitHub for version control
+        * Set up CI/CD pipeline using GitHub Actions
+3. **Data Ingestion**:
+        * Daily batch loads instead of real-time ingestion
+4. **ETL Pipeline Architecture**:
+        * Extract data from source systems into a staging layer first
+        * Apply cleansing and transformation rules in the staging layer
+        * Load curated datasets into the analytics warehouse
+5. **Orchestration and Scheduling**:
+        * Use Airflow for orchestration and scheduling instead of cron-based scheduling
+6. **Testing and Validation**:
+        * Run smoke tests after deployment to verify API, database connections, and ETL jobs are functioning correctly
+7. **Data Quality**:
+        * Build profiling scripts during the first week to generate reports showing null percentages, duplicate records, and invalid values across source tables
+8. **Timeline**:
+        * Dedicate the first week to requirement analysis and source system assessment
+        * Complete architecture design and environment setup by the end of week 2
+        * Focus on extraction and transformation development during weeks 3-4
+        * Load warehouse, audit, and log data in week 5
+9. **Ownership**:
+        * Priya will handle architecture and data modeling
+        * Arjun will lead ETL development
+        * Meena will manage infrastructure, Docker, and CI/CD
+        * Karthik will own testing and validation
+        * Ravi will coordinate with stakeholders and track delivery

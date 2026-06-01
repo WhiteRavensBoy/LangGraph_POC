@@ -15,9 +15,11 @@ def summarizer_node(state):
     
     response = llm.invoke(prompt)
 
+    print("summarizing agent working...")
     return {
-        "sumamry": response.content
+        "summary": response.content
     }
+
 
 
 def action_item_node(state):
@@ -29,7 +31,7 @@ def action_item_node(state):
     Format:
     Person - Task
     """
-
+    print("extracting action items...")
     response = llm.invoke(prompt)
 
     return {
@@ -43,7 +45,7 @@ def decision_node(state):
 
     {state['transcript']}
     """
-
+    print("finalizing the decisions...")
     response = llm.invoke(prompt)
 
     return {
